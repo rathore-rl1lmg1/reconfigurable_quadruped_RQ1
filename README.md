@@ -1,0 +1,2 @@
+# reconfigurable_quadruped_RQ1
+reconfiguring spine quadruped
