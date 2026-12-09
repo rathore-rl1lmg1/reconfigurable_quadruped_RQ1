@@ -1,0 +1,577 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="reconfigurable_quadruped">
+  <!-- Joint pivots measured from the CAD geometry; joint effort/velocity from actuator specs; position limits are PLACEHOLDERS. Masses / CoM / inertias computed from the meshes as ABS (1040 kg/m^3) at 40 % infill, body sections scaled to 3.0 kg total, by scripts/tools/compute_inertials.py. -->
+  <material name="SteelSatin">
+    <color rgba="0.6262 0.6262 0.6262 1.0000" />
+  </material>
+  <material name="PowderCoatRoughBlack">
+    <color rgba="0.0510 0.0510 0.0510 1.0000" />
+  </material>
+  <material name="GlassBlue">
+    <color rgba="0.1898 0.2319 0.5896 0.6394" />
+  </material>
+  <material name="GlassBronze">
+    <color rgba="0.6262 0.4845 0.3492 0.5783" />
+  </material>
+  <material name="PA11NylonHP1130withEOSP3963DPrinter">
+    <color rgba="0.2471 0.2471 0.2471 1.0000" />
+  </material>
+  <material name="PaintEnamelGlossyDarkGrey">
+    <color rgba="0.3492 0.3492 0.3492 1.0000" />
+  </material>
+  <material name="GlassGrey">
+    <color rgba="0.7014 0.7014 0.7014 0.7072" />
+  </material>
+  <material name="GlassWindow">
+    <color rgba="0.4236 0.7674 0.8543 0.4609" />
+  </material>
+  <material name="Opaque545454">
+    <color rgba="0.2118 0.2118 0.2118 1.0000" />
+  </material>
+  <material name="GlassGreen">
+    <color rgba="0.2686 0.5886 0.2812 0.6394" />
+  </material>
+  <!-- Added for Isaac Lab: "base" is the articulation root with the conventional x-forward / y-left / z-up frame.
+       The CAD frame of body_center is x-right / y-forward / z-up, hence the -90 deg yaw.
+       body_center is merged into base by the URDF importer (fixed joint). -->
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7" />
+    </inertial>
+  </link>
+  <joint name="base_to_body_center" type="fixed">
+    <parent link="base" />
+    <child link="body_center" />
+    <origin xyz="0 0 0" rpy="0 0 -1.570796" />
+  </joint>
+  <link name="body_center">
+    <!-- mesh instance body_center_1 -->
+    <inertial>
+      <origin xyz="-0.001311 -0.000655 0.000246" rpy="0 0 0" />
+      <mass value="1.24130" />
+      <inertia ixx="0.0047815402" ixy="4.2550605e-06" ixz="-5.4343394e-07" iyy="0.0043446238" iyz="-3.7329669e-06" izz="0.0076361387" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="1.570796 -0.000000 0.000000" />
+      <geometry>
+        <mesh filename="meshes/body_center.stl" />
+      </geometry>
+      <material name="GlassGreen" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="1.570796 -0.000000 0.000000" />
+      <geometry>
+        <mesh filename="meshes/body_center.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="body_front">
+    <!-- mesh instance body_front_1 -->
+    <inertial>
+      <origin xyz="-0.002791 0.040211 0.000007" rpy="0 0 0" />
+      <mass value="0.87935" />
+      <inertia ixx="0.00238593" ixy="-2.5755766e-05" ixz="-3.0174159e-07" iyy="0.0034982871" iyz="-3.9217082e-07" izz="0.0048886141" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.003000 0.050000 0.000000" rpy="-1.570796 0.000000 3.141593" />
+      <geometry>
+        <mesh filename="meshes/body_front.stl" />
+      </geometry>
+      <material name="GlassWindow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.003000 0.050000 0.000000" rpy="-1.570796 0.000000 3.141593" />
+      <geometry>
+        <mesh filename="meshes/body_front.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="body_back">
+    <!-- mesh instance body_back_1 -->
+    <inertial>
+      <origin xyz="-0.000646 -0.040211 0.000007" rpy="0 0 0" />
+      <mass value="0.87935" />
+      <inertia ixx="0.0023859299" ixy="-2.5752813e-05" ixz="3.0173726e-07" iyy="0.0034982895" iyz="3.9218646e-07" izz="0.0048886164" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.000437 -0.050000 0.000000" rpy="-1.570796 0.000000 -0.000000" />
+      <geometry>
+        <mesh filename="meshes/body_back.stl" />
+      </geometry>
+      <material name="GlassWindow" />
+    </visual>
+    <collision>
+      <origin xyz="-0.000437 -0.050000 0.000000" rpy="-1.570796 0.000000 -0.000000" />
+      <geometry>
+        <mesh filename="meshes/body_back.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FL_abduction">
+    <!-- mesh instance abduction_1 -->
+    <inertial>
+      <origin xyz="-0.000176 0.037425 -0.000001" rpy="0 0 0" />
+      <mass value="0.12823" />
+      <inertia ixx="8.1193685e-05" ixy="-4.3760108e-07" ixz="1.0035105e-09" iyy="5.4465202e-05" iyz="-7.0142966e-10" izz="8.0967704e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.092100 0.000000 -0.000000" rpy="-1.570796 0.000000 -3.141593" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+      <material name="GlassBronze" />
+    </visual>
+    <collision>
+      <origin xyz="0.092100 0.000000 -0.000000" rpy="-1.570796 0.000000 -3.141593" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FL_hip">
+    <!-- mesh instance hip_1 -->
+    <inertial>
+      <origin xyz="-0.028870 -0.053032 -0.053082" rpy="0 0 0" />
+      <mass value="0.29143" />
+      <inertia ixx="0.001300708" ixy="-5.6951573e-06" ixz="-5.6951553e-06" iyy="0.0007332652" iyz="-0.00058578146" izz="0.00073326481" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.035000 -0.000439 -0.000489" rpy="3.141593 -0.785398 -1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+      <material name="GlassBlue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.035000 -0.000439 -0.000489" rpy="3.141593 -0.785398 -1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FL_knee">
+    <!-- mesh instance knee_3 -->
+    <inertial>
+      <origin xyz="0.000000 0.048774 -0.071917" rpy="0 0 0" />
+      <mass value="0.08368" />
+      <inertia ixx="0.00038872114" ixy="2.397414e-09" ixz="-1.0462261e-09" iyy="0.00021284069" iyz="0.00017166982" izz="0.00018488796" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="-3.141593 0.785398 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+      <material name="GlassGrey" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="-3.141593 0.785398 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FR_abduction">
+    <!-- mesh instance abduction_2 -->
+    <inertial>
+      <origin xyz="0.000076 0.037575 -0.000001" rpy="0 0 0" />
+      <mass value="0.12823" />
+      <inertia ixx="8.1193685e-05" ixy="-4.3759182e-07" ixz="-1.0035108e-09" iyy="5.4465202e-05" iyz="7.0142931e-10" izz="8.0967704e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.092200 0.075000 -0.000000" rpy="-1.570796 -0.000000 -0.000000" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+      <material name="GlassBronze" />
+    </visual>
+    <collision>
+      <origin xyz="-0.092200 0.075000 -0.000000" rpy="-1.570796 -0.000000 -0.000000" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FR_hip">
+    <!-- mesh instance hip_4 -->
+    <inertial>
+      <origin xyz="0.028870 -0.057422 -0.048199" rpy="0 0 0" />
+      <mass value="0.29143" />
+      <inertia ixx="0.001300708" ixy="6.1698385e-06" ixz="5.1770982e-06" iyy="0.00063154468" iyz="-0.00057688205" izz="0.00083498533" />
+    </inertial>
+    <visual>
+      <origin xyz="0.035000 -0.000446 -0.000390" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+      <material name="GlassBlue" />
+    </visual>
+    <collision>
+      <origin xyz="0.035000 -0.000446 -0.000390" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="FR_knee">
+    <!-- mesh instance knee_1 -->
+    <inertial>
+      <origin xyz="0.000000 0.042321 -0.075894" rpy="0 0 0" />
+      <mass value="0.08368" />
+      <inertia ixx="0.00038872114" ixy="2.2982419e-09" ixz="-1.273153e-09" iyy="0.00024243868" iyz="0.00016663475" izz="0.00015528996" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+      <material name="GlassGrey" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RR_abduction">
+    <!-- mesh instance abduction_3 -->
+    <inertial>
+      <origin xyz="0.000139 -0.037425 -0.000001" rpy="0 0 0" />
+      <mass value="0.12823" />
+      <inertia ixx="8.1193685e-05" ixy="-4.3759182e-07" ixz="-1.0035108e-09" iyy="5.4465202e-05" iyz="7.0142931e-10" izz="8.0967704e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.092137 0.000000 0.000000" rpy="-1.570796 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+      <material name="GlassBronze" />
+    </visual>
+    <collision>
+      <origin xyz="-0.092137 0.000000 0.000000" rpy="-1.570796 0.000000 0.000000" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RR_hip">
+    <!-- mesh instance hip_3 -->
+    <inertial>
+      <origin xyz="0.028870 -0.057472 -0.048199" rpy="0 0 0" />
+      <mass value="0.29143" />
+      <inertia ixx="0.001300708" ixy="6.1698385e-06" ixz="5.1770982e-06" iyy="0.00063154468" iyz="-0.00057688205" izz="0.00083498533" />
+    </inertial>
+    <visual>
+      <origin xyz="0.035000 -0.000496 -0.000390" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+      <material name="GlassBlue" />
+    </visual>
+    <collision>
+      <origin xyz="0.035000 -0.000496 -0.000390" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RR_knee">
+    <!-- mesh instance knee_2 -->
+    <inertial>
+      <origin xyz="0.000000 0.042321 -0.075894" rpy="0 0 0" />
+      <mass value="0.08368" />
+      <inertia ixx="0.00038872114" ixy="2.2982419e-09" ixz="-1.273153e-09" iyy="0.00024243868" iyz="0.00016663475" izz="0.00015528996" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+      <material name="GlassGrey" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RL_abduction">
+    <!-- mesh instance abduction_4 -->
+    <inertial>
+      <origin xyz="-0.000113 -0.037575 -0.000001" rpy="0 0 0" />
+      <mass value="0.12823" />
+      <inertia ixx="8.1193685e-05" ixy="-4.3758256e-07" ixz="1.003511e-09" iyy="5.4465202e-05" iyz="-7.0142896e-10" izz="8.0967704e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0.092163 -0.075000 0.000000" rpy="-1.570796 -0.000000 3.141593" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+      <material name="GlassBronze" />
+    </visual>
+    <collision>
+      <origin xyz="0.092163 -0.075000 0.000000" rpy="-1.570796 -0.000000 3.141593" />
+      <geometry>
+        <mesh filename="meshes/abduction.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RL_hip">
+    <!-- mesh instance hip_2 -->
+    <inertial>
+      <origin xyz="-0.028870 -0.057422 -0.048199" rpy="0 0 0" />
+      <mass value="0.29143" />
+      <inertia ixx="0.001300708" ixy="-6.1698365e-06" ixz="-5.1771006e-06" iyy="0.0006315447" iyz="-0.00057688205" izz="0.00083498531" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.035000 -0.000446 -0.000390" rpy="3.141593 -0.872665 -1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+      <material name="GlassBlue" />
+    </visual>
+    <collision>
+      <origin xyz="-0.035000 -0.000446 -0.000390" rpy="3.141593 -0.872665 -1.570796" />
+      <geometry>
+        <mesh filename="meshes/hip.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="RL_knee">
+    <!-- mesh instance knee_4 -->
+    <inertial>
+      <origin xyz="0.000000 0.042321 -0.075894" rpy="0 0 0" />
+      <mass value="0.08368" />
+      <inertia ixx="0.00038872114" ixy="2.3016701e-09" ixz="-1.257636e-09" iyy="0.00024243868" iyz="0.00016663475" izz="0.00015528996" />
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="-3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+      <material name="GlassGrey" />
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="-3.141593 0.872665 1.570796" />
+      <geometry>
+        <mesh filename="meshes/knee.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- spine_front_joint: MX-64 direct drive: 6.0 Nm stall, 63 rpm no-load @12V -->
+  <joint name="spine_front_joint" type="revolute">
+    <parent link="body_center" />
+    <child link="body_front" />
+    <origin xyz="0.000000 0.100000 0.000000" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="6.0" velocity="6.597" />
+  </joint>
+  <!-- spine_back_joint: MX-64 direct drive: 6.0 Nm stall, 63 rpm no-load @12V -->
+  <joint name="spine_back_joint" type="revolute">
+    <parent link="body_center" />
+    <child link="body_back" />
+    <origin xyz="0.000000 -0.100000 0.000000" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5708" upper="1.5708" effort="6.0" velocity="6.597" />
+  </joint>
+  <!-- FL_abduction_joint: 2x AX-12A (2x1.5 Nm) + 1.5:1 gear reduction: 4.5 Nm net, 59/1.5 = 39.3 rpm @12V -->
+  <joint name="FL_abduction_joint" type="revolute">
+    <parent link="body_front" />
+    <child link="FL_abduction" />
+    <origin xyz="-0.091100 0.049000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.8" upper="0.8" effort="4.5" velocity="4.119" />
+  </joint>
+  <!-- FL_hip_joint: MX-106 direct drive: 8.4 Nm stall, 45 rpm no-load @12V -->
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="FL_abduction" />
+    <child link="FL_hip" />
+    <origin xyz="-0.033200 0.049700 -0.005000" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="8.4" velocity="4.712" />
+  </joint>
+  <!-- FL_knee_joint: MX-28 + 1.6:1 belt drive (2.5 -> 4.0 Nm): 55/1.6 = 34.4 rpm @12V -->
+  <joint name="FL_knee_joint" type="revolute">
+    <parent link="FL_hip" />
+    <child link="FL_knee" />
+    <origin xyz="-0.028000 -0.136371 -0.136421" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="4.0" velocity="3.600" />
+  </joint>
+  <!-- FR_abduction_joint: 2x AX-12A (2x1.5 Nm) + 1.5:1 gear reduction: 4.5 Nm net, 59/1.5 = 39.3 rpm @12V -->
+  <joint name="FR_abduction_joint" type="revolute">
+    <parent link="body_front" />
+    <child link="FR_abduction" />
+    <origin xyz="0.085200 0.049000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.8" upper="0.8" effort="4.5" velocity="4.119" />
+  </joint>
+  <!-- FR_hip_joint: MX-106 direct drive: 8.4 Nm stall, 45 rpm no-load @12V -->
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="FR_abduction" />
+    <child link="FR_hip" />
+    <origin xyz="0.030100 0.048000 -0.004600" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="8.4" velocity="4.712" />
+  </joint>
+  <!-- FR_knee_joint: MX-28 + 1.6:1 belt drive (2.5 -> 4.0 Nm): 55/1.6 = 34.4 rpm @12V -->
+  <joint name="FR_knee_joint" type="revolute">
+    <parent link="FR_hip" />
+    <child link="FR_knee" />
+    <origin xyz="0.028000 -0.147709 -0.123958" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="4.0" velocity="3.600" />
+  </joint>
+  <!-- RR_abduction_joint: 2x AX-12A (2x1.5 Nm) + 1.5:1 gear reduction: 4.5 Nm net, 59/1.5 = 39.3 rpm @12V -->
+  <joint name="RR_abduction_joint" type="revolute">
+    <parent link="body_back" />
+    <child link="RR_abduction" />
+    <origin xyz="0.087700 -0.049000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.8" upper="0.8" effort="4.5" velocity="4.119" />
+  </joint>
+  <!-- RR_hip_joint: MX-106 direct drive: 8.4 Nm stall, 45 rpm no-load @12V -->
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="RR_abduction" />
+    <child link="RR_hip" />
+    <origin xyz="0.033163 -0.060200 -0.004600" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="8.4" velocity="4.712" />
+  </joint>
+  <!-- RR_knee_joint: MX-28 + 1.6:1 belt drive (2.5 -> 4.0 Nm): 55/1.6 = 34.4 rpm @12V -->
+  <joint name="RR_knee_joint" type="revolute">
+    <parent link="RR_hip" />
+    <child link="RR_knee" />
+    <origin xyz="0.028000 -0.147759 -0.123958" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="4.0" velocity="3.600" />
+  </joint>
+  <!-- RL_abduction_joint: 2x AX-12A (2x1.5 Nm) + 1.5:1 gear reduction: 4.5 Nm net, 59/1.5 = 39.3 rpm @12V -->
+  <joint name="RL_abduction_joint" type="revolute">
+    <parent link="body_back" />
+    <child link="RL_abduction" />
+    <origin xyz="-0.088600 -0.049000 0.000000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.8" upper="0.8" effort="4.5" velocity="4.119" />
+  </joint>
+  <!-- RL_hip_joint: MX-106 direct drive: 8.4 Nm stall, 45 rpm no-load @12V -->
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="RL_abduction" />
+    <child link="RL_hip" />
+    <origin xyz="-0.030137 -0.059000 -0.004600" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="8.4" velocity="4.712" />
+  </joint>
+  <!-- RL_knee_joint: MX-28 + 1.6:1 belt drive (2.5 -> 4.0 Nm): 55/1.6 = 34.4 rpm @12V -->
+  <joint name="RL_knee_joint" type="revolute">
+    <parent link="RL_hip" />
+    <child link="RL_knee" />
+    <origin xyz="-0.028000 -0.147709 -0.123958" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="4.0" velocity="3.600" />
+  </joint>
+  <!-- Added for Isaac Lab: foot links at the knee-mesh tip (lowest point of knee.stl; sphere protrudes 3 mm so it, not the knee hull, touches ground), kept via dont_collapse. -->
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+      <material name="PowderCoatRoughBlack" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FL_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="FL_knee" />
+    <child link="FL_foot" />
+    <origin xyz="-0.008 0.1157 -0.1388" rpy="0 0 0" />
+  </joint>
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+      <material name="PowderCoatRoughBlack" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="FR_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="FR_knee" />
+    <child link="FR_foot" />
+    <origin xyz="0.008 0.1099 -0.1486" rpy="0 0 0" />
+  </joint>
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+      <material name="PowderCoatRoughBlack" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RR_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="RR_knee" />
+    <child link="RR_foot" />
+    <origin xyz="0.008 0.1099 -0.1486" rpy="0 0 0" />
+  </joint>
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+      <material name="PowderCoatRoughBlack" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="RL_foot_joint" type="fixed" dont_collapse="true">
+    <parent link="RL_knee" />
+    <child link="RL_foot" />
+    <origin xyz="0.008 0.1099 -0.1486" rpy="0 0 0" />
+  </joint>
+</robot>

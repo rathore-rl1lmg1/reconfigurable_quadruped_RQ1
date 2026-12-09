@@ -1,0 +1,53 @@
+# RQ1 hardware description, read by calibrate.py and deploy.py.
+# Edit this file by hand. Calibration results (zero ticks and directions per servo) go to calibration.yaml.
+
+# ---- Dynamixel bus (U2D2 or similar USB adapter). All servos use Protocol 1.0 firmware. ----
+port: /dev/ttyUSB0
+baudrate: 1000000
+
+# ---- servos of every joint ----
+# model: ax12, mx28, mx64 or mx106.  ids: one or more servo IDs driving the joint (the abduction joints have two
+# AX-12As).  gear: servo turns per joint turn (1.5 = 1.5:1 reduction).
+# CHANGE THE IDS to your robot's. Names are the simulation joint names.
+joints:
+  spine_front_joint:  {model: mx64,  ids: [1],      gear: 1.0}
+  spine_back_joint:   {model: mx64,  ids: [2],      gear: 1.0}
+  FL_abduction_joint: {model: ax12,  ids: [3, 4],   gear: 1.5}
+  FL_hip_joint:       {model: mx106, ids: [5],      gear: 1.0}
+  FL_knee_joint:      {model: mx28,  ids: [6],      gear: 1.6}
+  FR_abduction_joint: {model: ax12,  ids: [7, 8],   gear: 1.5}
+  FR_hip_joint:       {model: mx106, ids: [9],      gear: 1.0}
+  FR_knee_joint:      {model: mx28,  ids: [10],     gear: 1.6}
+  RL_abduction_joint: {model: ax12,  ids: [11, 12], gear: 1.5}
+  RL_hip_joint:       {model: mx106, ids: [13],     gear: 1.0}
+  RL_knee_joint:      {model: mx28,  ids: [14],     gear: 1.6}
+  RR_abduction_joint: {model: ax12,  ids: [15, 16], gear: 1.5}
+  RR_hip_joint:       {model: mx106, ids: [17],     gear: 1.0}
+  RR_knee_joint:      {model: mx28,  ids: [18],     gear: 1.6}
+
+# ---- joint limits (rad, simulation zero), the same 90 % of the URDF limits used in training ----
+# Every target is clamped to these.
+joint_limits:
+  spine: [-1.413, 1.413]
+  abduction: [-0.72, 0.72]
+  hip: [-1.413, 1.413]
+  knee: [-1.413, 1.413]
+
+# ---- servo settings ----
+torque_limit: 1023      # RAM torque limit, 0-1023 = 0-100 %
+ax12: {compliance_margin: 1, compliance_slope: 32}
+mx: {p_gain: 32, i_gain: 0, d_gain: 0}   # MX position PID (Protocol 1.0 registers 28/27/26)
+stand_speed: 100        # moving speed while standing up / stopping (1-1023, ~0.11 rpm per unit)
+policy_speed: 0         # moving speed while the policy runs (0 = maximum)
+velocity_source: servo  # joint velocities from the servos' present-speed register, or "diff" (from positions)
+
+# ---- IMU ----
+imu:
+  type: bno055          # bno055 (I2C) or none (bench tests only: reports level and not rotating)
+  i2c_address: 0x28
+  # Rotation from the IMU's axes to the robot's (x forward, y left, z up): body = R @ sensor.
+  rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+  gravity_points_up: true
+
+# ---- safety ----
+max_target_step: 0.15   # rad: largest change of any joint target in one 20 ms step
