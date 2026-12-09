@@ -3,6 +3,8 @@
 Velocity-tracking locomotion for RQ1: a Dynamixel quadruped with 3-DoF legs (abduction, hip, knee) and a
 2-DoF pitching spine (14 joints, 18 servos). Trained with HIMLoco PPO in Isaac Lab, deployed with ONNX.
 
+<p align="center"><img src="media/rq1_cad.png" width="60%" alt="RQ1 CAD model"><br><sub>RQ1 CAD model in its standing pose (rendered from the URDF meshes)</sub></p>
+
 ## Tasks
 
 | Task id | Terrain |
@@ -23,6 +25,7 @@ Velocity-tracking locomotion for RQ1: a Dynamixel quadruped with 3-DoF legs (abd
 | `ppo/` | PPO + HIM estimator, runner, TorchScript / ONNX export (`rq1_policy.onnx`). |
 | `train.py`, `play.py`, `spawn.py` | Train, play/export, and inspect the robot in the scene. |
 | `assets/urdf/` | Sim URDF (with measured masses) and the original CAD export, with meshes. Override with `RQ1_URDF_PATH`. |
+| `media/` | Images. |
 | `deploy/` | Running the policy on the real robot — see [deploy/README.md](deploy/README.md). |
 
 ## Install
