@@ -3,7 +3,7 @@
 Velocity-tracking locomotion for RQ1: a Dynamixel quadruped with 3-DoF legs (abduction, hip, knee) and a
 2-DoF pitching spine (14 joints, 18 servos). Trained with HIMLoco PPO in Isaac Lab, deployed with ONNX.
 
-<p align="center"><img src="media/rq1_cad.png" width="60%" alt="RQ1 CAD model"><br><sub>RQ1 CAD model in its standing pose (rendered from the URDF meshes)</sub></p>
+<p align="center"><img src="media/rq1_cad.png" width="60%" alt="RQ1 CAD model"><br><sub>RQ1 CAD model in its standing pose: front body (red), centre body (grey-blue) and back body (green), joined by the two spine joints; abduction servos in blue, legs in gold.</sub></p>
 
 ## Tasks
 
